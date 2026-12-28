@@ -1,0 +1,8 @@
+.toolchain/
+.signing/
+build/
+local.properties
+*.log
+mirror-index.html
+repository.xml
+downloads/*.idsig
