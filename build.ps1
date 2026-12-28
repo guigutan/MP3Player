@@ -27,8 +27,8 @@ Push-Location build\dex
 try { Invoke-Checked "$bt\aapt.exe" @('add','..\unsigned.apk','classes.dex') } finally { Pop-Location }
 Invoke-Checked "$bt\zipalign.exe" @('-f','4','build\unsigned.apk','build\aligned.apk')
 if (!(Test-Path .signing\local.jks)) {
-    Invoke-Checked "$JavaHome\bin\keytool.exe" @('-genkeypair','-keystore','.signing\local.jks','-storepass','listenloop-local','-keypass','listenloop-local','-alias','listenloop','-keyalg','RSA','-keysize','2048','-validity','10000','-dname','CN=ListenLoop Local Build')
+    Invoke-Checked "$JavaHome\bin\keytool.exe" @('-genkeypair','-keystore','.signing\local.jks','-storepass','listenloop-local','-keypass','listenloop-local','-alias','listenloop','-keyalg','RSA','-keysize','2048','-validity','10000','-dname','CN=MP3Player Local Build')
 }
-Invoke-Checked "$JavaHome\bin\java.exe" @('-jar',"$bt\lib\apksigner.jar",'sign','--ks','.signing\local.jks','--ks-key-alias','listenloop','--ks-pass','pass:listenloop-local','--key-pass','pass:listenloop-local','--out','downloads\ListenLoop-1.0.0.apk','build\aligned.apk')
-Invoke-Checked "$JavaHome\bin\java.exe" @('-jar',"$bt\lib\apksigner.jar",'verify','--verbose','downloads\ListenLoop-1.0.0.apk')
-Write-Output 'APK 已生成：downloads\ListenLoop-1.0.0.apk'
+Invoke-Checked "$JavaHome\bin\java.exe" @('-jar',"$bt\lib\apksigner.jar",'sign','--ks','.signing\local.jks','--ks-key-alias','listenloop','--ks-pass','pass:listenloop-local','--key-pass','pass:listenloop-local','--out','downloads\MP3Player-1.0.2.apk','build\aligned.apk')
+Invoke-Checked "$JavaHome\bin\java.exe" @('-jar',"$bt\lib\apksigner.jar",'verify','--verbose','downloads\MP3Player-1.0.2.apk')
+Write-Output 'APK 已生成：downloads\MP3Player-1.0.2.apk'

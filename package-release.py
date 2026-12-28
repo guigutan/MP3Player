@@ -7,7 +7,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parent
 DOWNLOADS = ROOT / "downloads"
 DOWNLOADS.mkdir(exist_ok=True)
-source = DOWNLOADS / "ListenLoop-source-1.0.0.zip"
+source = DOWNLOADS / "MP3Player-source-1.0.2.zip"
 files = [ROOT / f for f in (
     "README.md", "LICENSE", "VERIFICATION.md", "build.ps1", "package-release.py",
     ".gitignore", "index.html",
@@ -17,11 +17,11 @@ files += sorted((ROOT / "website").rglob("*"))
 with zipfile.ZipFile(source, "w", zipfile.ZIP_DEFLATED) as archive:
     for item in files:
         if item.is_file():
-            archive.write(item, "ListenLoop/" + item.relative_to(ROOT).as_posix())
+            archive.write(item, "MP3Player/" + item.relative_to(ROOT).as_posix())
 with zipfile.ZipFile(source) as archive:
     assert archive.testzip() is None
 
-artifacts = [DOWNLOADS / "ListenLoop-1.0.0.apk", source]
+artifacts = [DOWNLOADS / "MP3Player-1.0.2.apk", source]
 checksums = []
 for item in artifacts:
     digest = hashlib.sha256(item.read_bytes()).hexdigest()
